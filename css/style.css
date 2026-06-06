@@ -1,0 +1,417 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:#070716;
+    color:white;
+    height:100vh;
+    overflow:hidden;
+}
+
+.container{
+    display:flex;
+    height:100vh;
+}
+
+/* LEFT SIDE */
+
+.left-panel{
+    width:50%;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    background:linear-gradient(
+        135deg,
+        #1a0033,
+        #330066,
+        #120024
+    );
+}
+
+.left-panel h1{
+    font-size:3rem;
+    text-align:center;
+    z-index:5;
+
+    text-shadow:
+    0 0 10px #ffffff,
+    0 0 20px #ff4fa3,
+    0 0 40px #ff4fa3;
+}
+
+.quote{
+    margin-top:20px;
+    font-size:1.2rem;
+    opacity:0.9;
+    text-align:center;
+}
+
+/* RIGHT SIDE */
+
+.right-panel{
+    width:50%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:#090b1a;
+}
+
+.right-panel h2{
+    margin-bottom:25px;
+    font-size:2rem;
+}
+
+/* INPUT */
+
+.birthday-input{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:30px;
+}
+
+.birthday-input input{
+    width:90px;
+    height:70px;
+    border:none;
+    outline:none;
+
+    background:#11152c;
+    border:1px solid #ff4fa3;
+
+    color:white;
+    font-size:2rem;
+    text-align:center;
+
+    border-radius:15px;
+}
+
+.birthday-input span{
+    font-size:2rem;
+}
+
+/* KEYPAD */
+
+#keypad{
+    width:320px;
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.key{
+    height:70px;
+
+    border-radius:15px;
+    border:none;
+
+    background:#131935;
+    color:white;
+
+    font-size:1.5rem;
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.key:hover{
+    transform:scale(1.05);
+    background:#ff4fa3;
+}
+
+/* SWIPE */
+
+.swipe-container{
+    margin-top:40px;
+    width:320px;
+    height:65px;
+
+    background:#14192d;
+    border-radius:50px;
+
+    position:relative;
+    overflow:hidden;
+}
+
+#swipe-btn{
+    width:120px;
+    height:100%;
+
+    background:linear-gradient(
+        90deg,
+        #ff4fa3,
+        #ff8a5c
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    border-radius:50px;
+    cursor:grab;
+    user-select:none;
+}
+
+.balloon{
+    position:absolute;
+    width:80px;
+    height:100px;
+    border-radius:50%;
+    animation:float 6s infinite ease-in-out;
+    z-index:1;
+}
+
+.left-panel h1,
+.quote{
+    z-index:5;
+}
+.balloon1{
+    background:#ff4fa3;
+    left:10%;
+    top:40%;
+
+}
+
+.balloon2{
+    background:#8b5cf6;
+    left:45%;
+    top:8%;
+    animation-delay:1s;
+}
+
+.balloon3{
+    background:#f59e0b;
+    left:80%;
+    top:40%;
+    animation-delay:2s;
+}
+
+@keyframes float{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-30px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+.swipe-track{
+    width:100%;
+    height:100%;
+    position:relative;
+}
+
+.swipe-text{
+    position:absolute;
+    width:100%;
+    height:100%;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+    opacity:.7;
+    pointer-events:none;
+}
+
+#swipe-btn{
+    position:absolute;
+    left:0;
+    top:0;
+
+    width:65px;
+    height:65px;
+
+    border-radius:50%;
+
+    background:linear-gradient(
+        135deg,
+        #ff4fa3,
+        #ff8a5c
+    );
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:1.5rem;
+    cursor:grab;
+
+    z-index:5;
+}
+
+.unlock-success{
+    animation:pulse .7s infinite;
+}
+
+@keyframes pulse{
+
+    0%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.1);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
+
+/* Floating particles */
+
+
+@keyframes floatParticle{
+
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+
+    to{
+        transform:translateY(-1000px);
+        opacity:0;
+    }
+}
+
+.cake{
+    font-size:140px;
+    margin-bottom:40px;
+    z-index:10;
+
+    animation:cakeFloat 3s ease-in-out infinite;
+}
+
+@keyframes cakeFloat{
+
+    0%{
+        transform:translateY(0px);
+    }
+
+    50%{
+        transform:translateY(-20px);
+    }
+
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+.star{
+    position:absolute;
+    font-size:30px;
+    animation:twinkle 2s infinite alternate;
+}
+
+.s1{
+    top:20%;
+    left:20%;
+}
+
+.s2{
+    top:15%;
+    right:25%;
+}
+
+.s3{
+    bottom:20%;
+    left:15%;
+}
+
+.s4{
+    bottom:15%;
+    right:20%;
+}
+
+@keyframes twinkle{
+    from{
+        opacity:0.3;
+        transform:scale(0.8);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1.2);
+    }
+}
+
+@media screen and (max-width:768px){
+
+    .container{
+        flex-direction:column;
+    }
+
+    .left-panel,
+    .right-panel{
+        width:100%;
+        min-height:50vh;
+    }
+
+    .left-panel h1{
+        font-size:2rem;
+    }
+
+    .quote{
+        font-size:1rem;
+        padding:0 15px;
+    }
+
+    .cake{
+        font-size:90px;
+    }
+
+    #keypad{
+        width:280px;
+    }
+
+    .birthday-input input{
+        width:70px;
+        height:60px;
+        font-size:1.5rem;
+    }
+
+    .swipe-container{
+        width:280px;
+    }
+
+    .gallery{
+        grid-template-columns:1fr;
+        width:90%;
+    }
+
+    .gallery img{
+        width:100%;
+        height:auto;
+    }
+
+    #letter{
+        width:90%;
+    }
+
+    h1{
+        font-size:2rem;
+    }
+
+    #typingText{
+        font-size:1.2rem;
+        padding:15px;
+    }
+}

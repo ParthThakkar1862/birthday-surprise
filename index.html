@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="left-panel">
+
+
+            <div class="balloon balloon1"></div>
+            <div class="balloon balloon2"></div>
+            <div class="balloon balloon3"></div>
+
+            <div class="particle p1"></div>
+            <div class="particle p2"></div>
+            <div class="particle p3"></div>
+            <div class="particle p4"></div>
+
+            <div class="star s1">✨</div>
+            <div class="star s2">⭐</div>
+            <div class="star s3">✨</div>
+            <div class="star s4">⭐</div>
+
+            <div class="cake">🎂</div>
+
+            <h1>Birthday Surprise 🎂</h1>
+
+            <p class="quote">
+                Today is all about you ❤️
+            </p>
+
+        </div>
+
+        <div class="right-panel">
+
+            <h2>Enter Birthday</h2>
+
+            <div class="birthday-input">
+                <input type="text" id="day" placeholder="DD" readonly>
+                <span>/</span>
+                <input type="text" id="month" placeholder="MM" readonly>
+            </div>
+
+            <div id="keypad"></div>
+
+            <div class="swipe-container">
+                <div class="swipe-track">
+                    <span class="swipe-text">Swipe to Unlock 🎁</span>
+
+                    <div id="swipe-btn">
+                        ➜
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+    <script src="js folder/main.js"></script>
+    <script src="js folder/keypad.js"></script>
+    <script src="js folder/swipe.js"></script>
+
+</body>
+</html>

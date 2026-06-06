@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday ❤️</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    background:linear-gradient(
+        135deg,
+        #ff4fa3,
+        #8b5cf6,
+        #4f46e5
+    );
+
+    color:white;
+    overflow:auto;
+}
+
+h1{
+    font-size:4rem;
+    text-align:center;
+
+    animation:glow 2s infinite alternate;
+}
+
+.message{
+    margin-top:20px;
+    font-size:1.5rem;
+    text-align:center;
+}
+
+@keyframes glow{
+
+    from{
+        text-shadow:0 0 10px white;
+    }
+
+    to{
+        text-shadow:
+        0 0 20px white,
+        0 0 40px #ff4fa3,
+        0 0 60px #ff4fa3;
+    }
+}
+
+.cake{
+    font-size:90px;
+    margin-bottom:30px;
+
+    animation:bounce 2s infinite;
+}
+
+#openLetterBtn{
+
+    margin-top:30px;
+    padding:15px 35px;
+
+    border:none;
+    border-radius:50px;
+
+    background:white;
+    color:#ff4fa3;
+
+    font-size:1.1rem;
+    cursor:pointer;
+
+    font-weight:bold;
+}
+
+#letter{
+
+    width:600px;
+    max-width:90%;
+
+    background:white;
+    color:#333;
+
+    padding:30px;
+
+    border-radius:20px;
+
+    margin-top:30px;
+
+    display:none;
+
+    animation:letterOpen .8s ease;
+}
+
+#letter h2{
+    margin-bottom:15px;
+}
+
+#letter p{
+    line-height:1.8;
+}
+
+@keyframes letterOpen{
+
+    from{
+        transform:scale(.5);
+        opacity:0;
+    }
+
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+@keyframes bounce{
+
+    0%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-20px);
+    }
+
+    100%{
+        transform:translateY(0);
+    }
+}
+
+.gift-container{
+    margin-top:50px;
+    text-align:center;
+}
+
+#giftBox{
+    font-size:100px;
+    cursor:pointer;
+
+    transition:.4s;
+}
+
+#giftBox:hover{
+    transform:scale(1.1);
+}
+
+#giftMessage{
+    margin-top:20px;
+
+    font-size:1.4rem;
+
+    display:none;
+
+    color:white;
+
+    animation:giftReveal 1s ease;
+}
+
+@keyframes giftReveal{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.shake{
+    animation:shake .5s;
+}
+
+@keyframes shake{
+
+    0%{transform:rotate(0);}
+    25%{transform:rotate(-10deg);}
+    50%{transform:rotate(10deg);}
+    75%{transform:rotate(-10deg);}
+    100%{transform:rotate(0);}
+}
+
+#continueBtn{
+
+    margin-top:20px;
+    padding:12px 30px;
+
+    border:none;
+    border-radius:30px;
+
+    background:#ff4fa3;
+    color:white;
+
+    cursor:pointer;
+}
+
+#giftSection{
+    display:none;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+    gap:20px;
+    width:90%;
+    margin:auto;
+}
+
+.gallery img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:0 0 20px rgba(255,255,255,.4);
+    transition:.4s;
+}
+
+.gallery img:hover{
+    transform:scale(1.05);
+}
+
+#galleryBtn,
+#finalBtn{
+    padding:12px 30px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4fa3;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+#finalSection h1{
+    font-size:5rem;
+}
+
+#typingText{
+    margin-top:30px;
+    font-size:2rem;
+}
+
+.star-fall{
+    position:fixed;
+    top:-20px;
+    font-size:25px;
+    animation:fall 4s linear forwards;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+}
+
+@media(max-width:768px){
+
+    h1{
+        font-size:2.2rem;
+    }
+
+    h2{
+        font-size:1.5rem;
+    }
+
+    .message{
+        font-size:1rem;
+        padding:0 15px;
+    }
+
+    .cake{
+        font-size:70px;
+    }
+
+    #letter{
+        width:95%;
+        padding:20px;
+    }
+
+    #typingText{
+        font-size:1.2rem;
+        padding:10px;
+    }
+
+    .gallery{
+        grid-template-columns:1fr;
+    }
+
+    .gallery img{
+        height:auto;
+    }
+
+    #giftBox{
+        font-size:80px;
+    }
+
+    #giftMessage{
+        font-size:1rem;
+        padding:0 15px;
+    }
+
+    #finalSection h1{
+        font-size:2.5rem;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="cake">🎂</div>
+
+<h1>Happy Birthday!</h1>
+
+<p class="message">
+Wishing you a day full of happiness,
+love and unforgettable memories ❤️
+</p>
+<button id="openLetterBtn">
+    Open My Letter 💌
+</button>
+
+<div id="letter">
+
+    <h2>💌 A Special Message</h2>
+
+    <p>
+        Dear Birthday Girl Chem,
+
+        Today is your special day.
+
+        May your life be filled with happiness,
+        success, love and beautiful memories.
+
+        Keep smiling and shining always.
+
+        Happy Birthday ❤️
+    </p>
+
+    <button id="continueBtn">
+        Continue ➜
+    </button>
+
+</div>
+
+<div class="gift-container" id="giftSection">
+
+    <div id="giftBox">
+        🎁
+    </div>
+
+    <div id="giftMessage">
+        ❤️ You are the best gift in many people's lives ❤️
+    </div>
+    <button id="galleryBtn">
+    View Your Memories 📸
+    </button>
+
+</div>
+
+<div id="gallerySection" style="display:none; text-align:center;">
+
+    <h2>📸 Your Memories</h2>
+
+    <div class="gallery">
+
+        <img src="../images/image1.jpeg">
+        <img src="../images/image2.jpeg">
+        <img src="../images/image3.jpeg">
+        <img src="../images/image4.jpeg">
+        <img src="../images/image5.jpeg">
+        <img src="../images/image6.jpeg">
+
+    </div>
+
+    <br><br>
+
+    <button id="finalBtn">
+        Final Surprise ❤️
+    </button>
+
+</div>
+
+<div id="finalSection" style="display:none; text-align:center;">
+
+    <div style="font-size:120px;">🎂</div>
+
+    <h1>❤️ Happy Birthday Chem ❤️</h1>
+
+    <h2 id="typingText"></h2>
+
+    <br><br>
+
+    <h3>
+        Thank you for being such a wonderful person ❤️
+    </h3>
+
+</div>
+
+<script>
+
+const btn = document.getElementById("openLetterBtn");
+const letter = document.getElementById("letter");
+
+const continueBtn =
+document.getElementById("continueBtn");
+
+const giftSection =
+document.getElementById("giftSection");
+
+continueBtn.addEventListener("click",()=>{
+
+    letter.style.display = "none";
+
+    giftSection.style.display = "block";
+
+});
+
+btn.addEventListener("click",()=>{
+
+    letter.style.display = "block";
+    btn.style.display = "none";
+
+});
+
+
+const gift = document.getElementById("giftBox");
+const giftMessage = document.getElementById("giftMessage");
+
+gift.addEventListener("click",()=>{
+
+    gift.classList.add("shake");
+
+    setTimeout(()=>{
+
+        giftMessage.style.display = "block";
+        gift.innerHTML = "💖";
+
+        document.getElementById("galleryBtn")
+                .style.display = "inline-block";
+
+        createHeart();
+
+    },500);
+
+});
+
+
+function createHeart(){
+
+    for(let i=0;i<20;i++){
+
+        const heart = document.createElement("div");
+
+        heart.innerHTML = "❤️";
+
+        heart.style.position = "fixed";
+        heart.style.left = Math.random()*100 + "vw";
+        heart.style.top = "100vh";
+        heart.style.fontSize = "30px";
+        heart.style.pointerEvents = "none";
+        heart.style.transition = "4s linear";
+
+        document.body.appendChild(heart);
+
+        setTimeout(()=>{
+            heart.style.top = "-100px";
+        },100);
+
+        setTimeout(()=>{
+            heart.remove();
+        },4000);
+    }
+}
+
+// Gallery Button
+
+document.getElementById("galleryBtn")
+.addEventListener("click",()=>{
+
+    document.getElementById("giftSection")
+            .style.display = "none";
+
+    document.getElementById("gallerySection")
+            .style.display = "block";
+
+});
+
+
+
+// Typing Animation
+
+function startTyping(){
+
+    const text =
+    "May all your dreams come true. Stay happy, stay blessed and keep smiling forever ❤️";
+
+    let i = 0;
+
+    const target =
+    document.getElementById("typingText");
+
+    target.innerHTML = "";
+
+    const interval = setInterval(()=>{
+
+        target.innerHTML += text.charAt(i);
+
+        i++;
+
+        if(i >= text.length){
+            clearInterval(interval);
+        }
+
+    },60);
+
+}
+
+
+// Fireworks
+
+function launchFireworks(){
+
+    setInterval(()=>{
+
+        confetti({
+            particleCount:150,
+            angle:60,
+            spread:80,
+            origin:{x:0,y:0.7}
+        });
+
+        confetti({
+            particleCount:150,
+            angle:120,
+            spread:80,
+            origin:{x:1,y:0.7}
+        });
+
+    },1200);
+
+    confetti({
+        particleCount:50,
+        spread:360,
+        startVelocity:20,
+        scalar:1.2,
+        origin:{
+            x:Math.random(),
+            y:Math.random()*0.5
+        }
+    });
+
+}
+
+function heartExplosion(){
+
+    for(let i=0;i<30;i++){
+
+        const heart = document.createElement("div");
+
+        heart.innerHTML = "❤️";
+
+        heart.style.position = "fixed";
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+        heart.style.fontSize = "30px";
+        heart.style.pointerEvents = "none";
+
+        document.body.appendChild(heart);
+
+        const x = (Math.random()-0.5)*800;
+        const y = (Math.random()-0.5)*800;
+
+        heart.animate([
+            {transform:"translate(0,0)",opacity:1},
+            {transform:`translate(${x}px,${y}px)`,opacity:0}
+        ],{
+            duration:2000
+        });
+
+        setTimeout(()=>heart.remove(),2000);
+    }
+}
+
+function createStars(){
+
+    setInterval(()=>{
+
+        const star = document.createElement("div");
+
+        star.className = "star-fall";
+        star.innerHTML = "✨";
+
+        star.style.left =
+        Math.random()*100 + "vw";
+
+        document.body.appendChild(star);
+
+        setTimeout(()=>{
+            star.remove();
+        },4000);
+
+    },300);
+
+}
+
+// Final Surprise Button
+
+document.getElementById("finalBtn")
+.addEventListener("click",()=>{
+
+    document.getElementById("gallerySection")
+            .style.display = "none";
+
+    document.getElementById("finalSection")
+            .style.display = "block";
+
+    startTyping();
+    launchFireworks();
+    heartExplosion();
+    createStars();
+
+});
+
+document.getElementById("music").play();
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<audio id="music" autoplay loop>
+    <source src="birthday.mp3" type="audio/mpeg">
+</audio>
+
+
+</body>
+</html>

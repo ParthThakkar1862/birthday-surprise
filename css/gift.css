@@ -1,0 +1,130 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    padding:40px;
+
+    background:linear-gradient(
+        135deg,
+        #ff4fa3,
+        #8b5cf6,
+        #4f46e5
+    );
+
+    color:white;
+    text-align:center;
+}
+
+h1{
+
+    font-size:3rem;
+    margin-bottom:10px;
+}
+
+.subtitle{
+
+    margin-bottom:40px;
+    font-size:1.2rem;
+}
+
+.gallery{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(280px,1fr));
+
+    gap:25px;
+
+    max-width:1200px;
+    margin:auto;
+}
+
+.photo-card{
+
+    background:rgba(255,255,255,0.15);
+
+    backdrop-filter:blur(10px);
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    transition:.4s;
+}
+
+.photo-card:hover{
+
+    transform:
+    translateY(-10px)
+    scale(1.03);
+}
+
+.photo-card img{
+
+    width:100%;
+    height:320px;
+
+    object-fit:cover;
+
+    display:block;
+}
+
+#finalBtn{
+
+    margin-top:40px;
+
+    padding:15px 35px;
+
+    border:none;
+    border-radius:40px;
+
+    background:white;
+    color:#ff4fa3;
+
+    font-size:1rem;
+
+    cursor:pointer;
+
+    font-weight:bold;
+}
+
+#galleryBtn{
+
+    margin-top:25px;
+    padding:15px 35px;
+
+    border:none;
+    border-radius:40px;
+
+    background:white;
+    color:#ff4fa3;
+
+    font-size:1rem;
+    font-weight:bold;
+
+    cursor:pointer;
+
+    display:none;
+}
+
+#finalBtn{
+
+    margin-top:40px;
+    padding:15px 35px;
+
+    border:none;
+    border-radius:40px;
+
+    background:#ff4fa3;
+    color:white;
+
+    cursor:pointer;
+}
